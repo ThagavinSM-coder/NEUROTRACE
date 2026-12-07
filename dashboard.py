@@ -1,3 +1,4 @@
+import os
 
 from http.server import ThreadingHTTPServer, BaseHTTPRequestHandler
 from urllib.parse import urlparse, parse_qs
@@ -125,7 +126,10 @@ class Handler(BaseHTTPRequestHandler):
         self.send_header('X-Frame-Options', 'DENY')
 
         if cookie:
-            self.send_header('Set-Cookie', cookie)
+            self.send_header(
+                'Set-Cookie',
+                cookie + ('; Secure' if os.environ.get('RENDER') == 'true' else '')
+            )
 
         self.end_headers()
         self.wfile.write(payload)
@@ -241,7 +245,8 @@ class Handler(BaseHTTPRequestHandler):
         if self.headers.get('Origin') not in (
             None,
             'http://127.0.0.1:8000',
-            'http://localhost:8000'
+            'http://localhost:8000',
+            os.environ.get('RENDER_EXTERNAL_URL', '')
         ):
 
             self.reply({'error': 'Invalid origin'}, 403)
@@ -433,24 +438,27 @@ class Handler(BaseHTTPRequestHandler):
                     rf.explain(current[FEATURES])
                 )
 
-                current.to_csv(
-                    LIVE,
-                    mode='a',
-                    header=(
-                        not LIVE.exists()
-                        or LIVE.stat().st_size == 0
-                    ),
-                    index=False
-                )
-
                 result = records(current)[0]
 
-                history[account] = combined
+                if os.environ.get('RENDER') != 'true':
+                    current.to_csv(
+                        LIVE,
+                        mode='a',
+                        header=(
+                            not LIVE.exists()
+                            or LIVE.stat().st_size == 0
+                        ),
+                        index=False
+                    )
 
-                next_id += 1
-                last_time = ts
 
-                live_rows.append(result)
+
+                    history[account] = combined
+
+                    next_id += 1
+                    last_time = ts
+
+                    live_rows.append(result)
 
             self.reply(result)
 
@@ -462,16 +470,25 @@ class Handler(BaseHTTPRequestHandler):
             self.reply({'error': str(e)}, 400)
 
 
+
 # Start NEUROTRACE server
 
 if __name__ == '__main__':
 
+    port = int(os.environ.get('PORT', '8000'))
+
+    host = (
+        '0.0.0.0'
+        if os.environ.get('RENDER') == 'true'
+        else '127.0.0.1'
+    )
+
     print(
-        'Open http://127.0.0.1:8000/',
+        f'NEUROTRACE running on {host}:{port}',
         flush=True
     )
 
     ThreadingHTTPServer(
-        ('127.0.0.1', 8000),
+        (host, port),
         Handler
     ).serve_forever()

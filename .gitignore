@@ -7,3 +7,4 @@ venv/
 .vscode/
 *.log
 data/live_transactions.csv
+*.bak
