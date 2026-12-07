@@ -1,0 +1,252 @@
+
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1">
+
+    <title>NEUROTRACE</title>
+
+    <link rel="stylesheet" href="/style.css">
+    <script defer src="/app.js"></script>
+</head>
+
+<body>
+
+    <header>
+
+        <h1>
+            <img src="/logo.svg" width="32" alt="">
+            NEUROTRACE
+        </h1>
+
+        <span>LOCAL AI ENGINE · SIMULATION</span>
+
+        <div class="header-right">
+
+            <div class="profile-container">
+
+                <button id="profile-toggle"
+                        class="profile-toggle"
+                        type="button"
+                        aria-expanded="false"
+                        aria-controls="profile-popup">
+
+                    <div id="profile-avatar"
+                         class="profile-avatar">NT</div>
+
+                    <div class="profile-info">
+                        <strong id="profile-name">Loading...</strong>
+                        <small id="profile-role">Employee</small>
+                    </div>
+
+                    <span class="profile-arrow">&#9662;</span>
+
+                </button>
+
+                <div id="profile-popup" class="profile-popup">
+
+                    <div class="profile-heading">
+                        EMPLOYEE PROFILE
+                    </div>
+
+                    <div class="profile-field">
+                        <small>Full Name</small>
+                        <strong id="employee-name">--</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <small>Employee ID</small>
+                        <strong id="employee-id">--</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <small>Department</small>
+                        <strong id="employee-department">--</strong>
+                    </div>
+
+                    <div class="profile-field">
+                        <small>Designation</small>
+                        <strong id="employee-role">--</strong>
+                    </div>
+
+                    <div class="profile-session">
+                        <span class="session-dot"></span>
+                        Authenticated session
+                    </div>
+
+                    <button id="logout" type="button">
+                        Sign out
+                    </button>
+
+                </div>
+
+            </div>
+
+        </div>
+
+    </header>
+
+    <main>
+
+        <h2>Transaction monitoring</h2>
+
+        <p>
+            Behavioural sequence decision engine · Synthetic banking data
+        </p>
+
+        <div id="status" role="status">Loading…</div>
+
+        <div id="metrics" class="grid"></div>
+
+        <section>
+
+            <h2>Live transaction terminal</h2>
+
+            <form id="live">
+
+                <div class="grid">
+
+                    <label>
+                        Account
+                        <input name="account"
+                               value="ACC0042"
+                               required
+                               pattern="ACC[0-9]{4}">
+                    </label>
+
+                    <label>
+                        Amount (₹)
+                        <input name="amount"
+                               type="number"
+                               min="0.01"
+                               max="1000000000"
+                               step="0.01"
+                               value="1000"
+                               required>
+                    </label>
+
+                    <label>
+                        Hour
+                        <input name="hour"
+                               type="number"
+                               min="0"
+                               max="23"
+                               value="14"
+                               required>
+                    </label>
+
+                    <label>
+                        Device ID
+                        <input name="device"
+                               type="number"
+                               min="0"
+                               max="7"
+                               value="2"
+                               required>
+                    </label>
+
+                    <label>
+                        Location ID
+                        <input name="location"
+                               type="number"
+                               min="0"
+                               max="7"
+                               value="3"
+                               required>
+                    </label>
+
+                    <label>
+                        Recipient ID
+                        <input name="recipient"
+                               type="number"
+                               min="0"
+                               max="29"
+                               value="4"
+                               required>
+                    </label>
+
+                </div>
+
+                <button disabled>Analyse transaction</button>
+
+            </form>
+
+            <div id="result" aria-live="polite"></div>
+
+        </section>
+
+        <section>
+
+            <h2>Transaction register</h2>
+
+            <p>
+                All held-out test transactions and saved live entries.
+                Select a reference to compare signatures.
+            </p>
+
+            <div class="tools">
+
+                <input id="search"
+                       placeholder="Search account or reference">
+
+                <select id="filter">
+                    <option>All decisions</option>
+                    <option>Normal</option>
+                    <option>Review required</option>
+                </select>
+
+                <select id="source">
+                    <option>All sources</option>
+                    <option>Test</option>
+                    <option>Live</option>
+                </select>
+
+            </div>
+
+            <div class="scroll">
+
+                <table>
+
+                    <thead>
+                        <tr>
+                            <th>Reference</th>
+                            <th>Account</th>
+                            <th>Amount</th>
+                            <th>Source</th>
+                            <th>Decision</th>
+                        </tr>
+                    </thead>
+
+                    <tbody id="rows"></tbody>
+
+                </table>
+
+            </div>
+
+            <div class="tools">
+
+                <button id="prev">Previous</button>
+
+                <span id="page"></span>
+
+                <button id="next">Next</button>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <dialog id="detail">
+
+        <div id="details"></div>
+
+        <button id="close">Close</button>
+
+    </dialog>
+
+</body>
+
+</html>

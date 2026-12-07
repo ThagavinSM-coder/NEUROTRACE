@@ -1,0 +1,4 @@
+const $=id=>document.getElementById(id);const wait=ms=>new Promise(r=>setTimeout(r,ms));
+(async()=>{await wait(4500);$('splash').classList.add('leaving');await wait(500);$('splash').hidden=true;$('portal').hidden=false;})();
+$('toggle').onclick=()=>{const p=$('password');p.type=p.type==='password'?'text':'password';$('toggle').textContent=p.type==='password'?'Show':'Hide'};
+$('login').onsubmit=async e=>{e.preventDefault();$('submit').disabled=true;$('submit').textContent='Authenticating…';$('error').textContent='';try{const r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(Object.fromEntries(new FormData(e.target)))});const d=await r.json();if(!r.ok)throw Error(d.error);$('submit').textContent='Access granted';$('portal').classList.add('leaving');await wait(500);location.replace('/dashboard')}catch(err){$('error').textContent=err.message;$('submit').disabled=false;$('submit').textContent='Authenticate'}};
